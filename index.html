@@ -166,7 +166,7 @@
 
 <!-- ══ KNOW ABOUT ME — full-screen cinematic intro video ═══════ -->
 <section id="know-about-me" class="kam-section">
-  <video class="kam-video" controls playsinline preload="auto">
+  <video id="kam-video" class="kam-video" playsinline preload="auto" loop>
     <source src="assets/Video.mp4" type="video/mp4">
     Your browser does not support the video tag.
   </video>
@@ -174,6 +174,10 @@
   <div class="kam-label-overlay">
     <span class="kam-label-text">Know About Me</span>
   </div>
+  <button class="kam-play-btn" id="kam-play-btn" aria-label="Play introduction video">
+    <svg class="kam-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8V4z"/></svg>
+    <svg class="kam-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>
+  </button>
 </section>
 
 <!-- ══ ABOUT ════════════════════════════════════════════════ -->
@@ -404,6 +408,7 @@
 <script src="js/animations.js"></script>
 <script src="js/contact.js"></script>
 <script src="js/main.js"></script>
+<script src="js/know-about-me.js"></script>
 
 </body>
 </html>

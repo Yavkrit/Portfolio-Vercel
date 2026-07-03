@@ -1348,7 +1348,9 @@ body, #nav, .section, .section-dark, .stat-card, .highlight-chip,
 .kam-section {
   position: relative;
   width: 100%;
-  height: 100vh;
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+  margin: 0 auto;
   overflow: hidden;
   background: #000;
 }
@@ -1358,9 +1360,10 @@ body, #nav, .section, .section-dark, .stat-card, .highlight-chip,
   object-fit: cover;
   display: block;
   background: #000;
+  cursor: none;
 }
 .kam-top-scrim {
-  position: absolute; top: 0; left: 0; right: 0; height: 200px; z-index: 1;
+  position: absolute; top: 0; left: 0; right: 0; height: 160px; z-index: 1;
   background: linear-gradient(to bottom, rgba(2,4,8,.7), transparent);
   pointer-events: none;
 }
@@ -1374,7 +1377,38 @@ body, #nav, .section, .section-dark, .stat-card, .highlight-chip,
   text-shadow: 0 2px 12px rgba(0,0,0,.6);
 }
 
+/* Custom play / pause control — replaces native browser controls */
+.kam-play-btn {
+  position: absolute; top: 50%; left: 50%; z-index: 3;
+  transform: translate(-50%,-50%);
+  width: 88px; height: 88px; border-radius: 50%;
+  background: rgba(2,4,8,.45); backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255,255,255,.35);
+  display: flex; align-items: center; justify-content: center;
+  cursor: none;
+  transition: all .3s cubic-bezier(.4,0,.2,1);
+}
+.kam-play-btn:hover {
+  background: var(--accent-blue); border-color: var(--accent-blue);
+  transform: translate(-50%,-50%) scale(1.1);
+  box-shadow: var(--glow-blue);
+}
+.kam-play-btn:active { transform: translate(-50%,-50%) scale(.94); }
+.kam-play-btn.is-playing { background: rgba(2,4,8,.3); opacity: 0; }
+.kam-play-btn.is-playing:hover { opacity: 1; }
+.kam-play-icon, .kam-pause-icon {
+  width: 28px; height: 28px; color: #fff; transition: color .3s;
+}
+.kam-play-icon { margin-left: 4px; }
+.kam-pause-icon { display: none; }
+.kam-play-btn.is-playing .kam-play-icon { display: none; }
+.kam-play-btn.is-playing .kam-pause-icon { display: block; }
+.kam-play-btn:hover .kam-play-icon,
+.kam-play-btn:hover .kam-pause-icon { color: var(--bg-void); }
+
 @media (max-width: 768px) {
   .kam-label-overlay { top: calc(var(--nav-h) + 16px); left: 20px; }
+  .kam-play-btn { width: 64px; height: 64px; }
+  .kam-play-icon, .kam-pause-icon { width: 20px; height: 20px; }
 }
 
